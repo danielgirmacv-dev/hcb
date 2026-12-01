@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Smooth page transitions via Livewire navigate */
+    [wire\:navigate] {
+        @apply transition-opacity;
+    }
+}
+
+@layer components {
+    /* HCB form input base */
+    .hcb-input {
+        @apply w-full min-h-input rounded-input border border-hcb-input-border
+               text-input text-hcb-text bg-white px-3 py-2.5
+               placeholder-hcb-muted/60
+               focus:outline-none focus:ring-2 focus:ring-hcb-primary/30 focus:border-hcb-primary
+               disabled:bg-gray-50 disabled:text-hcb-muted
+               transition;
+    }
+
+    .hcb-input-error {
+        @apply border-hcb-error ring-2 ring-hcb-error/20;
+    }
+
+    .hcb-select {
+        @apply hcb-input cursor-pointer appearance-none pr-8;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236B7A89' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1.125rem 1.125rem;
+    }
+
+    /* Quantity input (larger, right-aligned, bold) */
+    .hcb-qty-input {
+        @apply hcb-input text-right text-[22px] font-bold tabular-nums py-3;
+    }
+
+    /* Table styles */
+    .hcb-table th {
+        @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-hcb-muted bg-gray-50;
+    }
+    .hcb-table td {
+        @apply px-4 py-3.5 text-[13px] text-hcb-text;
+    }
+    .hcb-table tbody tr {
+        @apply border-b border-hcb-border hover:bg-gray-50/70 transition-colors;
+    }
+
+    /* Pagination styling override */
+    nav[role="navigation"] {
+        @apply flex items-center justify-between flex-wrap gap-3 text-[13px] text-hcb-muted;
+    }
+    nav[role="navigation"] [aria-current="page"] span {
+        @apply bg-hcb-primary text-white border-hcb-primary rounded;
+    }
+}
+
+@layer utilities {
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+}
